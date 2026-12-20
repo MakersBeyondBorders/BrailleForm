@@ -1,0 +1,6 @@
+# Installation
+1. For a single machine, extract the site and open offline.html inside brailleform or open the standalone HTML directly. Use a current browser with JavaScript, Workers, Blob URLs and WebAssembly enabled. WebGL is optional. Allow downloads. File storage can vary by browser and path.
+2. For hosting, place the complete brailleform directory next to the web root index. Use HTTPS at https://mbparks.com/brailleform/ or a local development origin. Serve .webmanifest as application/manifest+json and .js as JavaScript. Permit same-origin scripts, WebAssembly and blob workers. No back end or CDN is required. Compress text and JavaScript in transit.
+3. Wait for the first load, reload, then test in airplane mode. Use Install app or Add to Home Screen where available. The standalone file has no service worker. Browser data eviction may clear drafts and installed caches. Keep independent ZIP backups.
+4. To update, export a ZIP, change the cache identifier in sw.js before publishing changed assets, deploy together, reload and check the version. Retain a dated previous copy for rollback.
+5. A local demo server can run from this repository with python3 -m http.server 8000 --bind 127.0.0.1 and http://localhost:8000/brailleform/ . No deployment was performed.

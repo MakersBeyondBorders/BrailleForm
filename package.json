@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "@bjorn3/browser_wasi_shim": "^0.4.2",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "jspdf": "^4.2.1",
+    "lucide-static": "^1.94.0",
+    "manifold-3d": "^4.0.0",
+    "three": "^0.187.0",
+    "svg-pathdata": "6.0.3"
+  },
+  "name": "brailleform",
+  "version": "2.0.0-rc.2",
+  "license": "MIT"
+}

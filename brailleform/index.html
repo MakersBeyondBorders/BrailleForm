@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123849"><title>BrailleForm · Makers Beyond Borders</title><link rel="icon" href="logo.svg"><link rel="manifest" href="app.webmanifest"><link rel="stylesheet" href="style.css">
+<body><a href="#message" class="skip">Skip to label text</a><a href="#checks" class="skip">Skip to checks</a>
+<header><div class="brand"><img src="logo.svg" alt="" width="40"><div>BrailleForm<small>MAKERS BEYOND BORDERS</small></div></div>
+<nav aria-label="Projects"><button data-do="projects">Projects</button><button data-do="undo">Undo</button><button data-do="redo">Redo</button><button data-do="save">Save</button></nav>
+<select id="mode" aria-label="Workspace"><option>Easy</option><option>Advanced</option><option>Linear</option></select>
+<button data-do="access">Aa<span> · Access</span></button><button data-do="help">Help</button><button class="primary" data-do="export">↓ Export</button></header>
+<main><section id="left" aria-label="Design"></section>
+<section id="center" aria-label="Preview"><div class="bar"><div><button id="dim3">3D model</button><button id="dim2">2D edit</button></div><button data-do="focus">Focus</button></div>
+<div id="board"><canvas id="model" aria-label="3D manufacturing preview"></canvas><div id="flat"></div><strong id="badge"></strong><output id="dimensions"></output></div>
+<div id="views"></div><article><div class="row"><b>Translation</b><span id="count"></span></div><div id="cells"></div><div id="proof" class="proof"></div><details><summary>Inspect dots &amp; placement</summary><div id="inspect"></div></details></article></section>
+<section id="right" aria-label="Properties"></section></main>
+<footer><a href="https://makersbeyondborders.org" target="_blank" rel="noopener">Makers Beyond Borders</a><span>v2.0.0-rc.2</span><a href="NOTICES.txt" target="_blank">Licenses</a><span id="estimate"></span><span id="status" role="status"></span></footer>
+<div id="mobile"><a href="#left">Design</a><a href="#center">Preview</a><a href="#right">Properties</a><button data-do="export">Export</button></div>
+<dialog id="dialog" aria-labelledby="title"><div class="row"><h2 id="title"></h2><button data-do="close">Close</button></div><div id="content"></div><p id="notice" role="status"></p></dialog>
+<script src="tables.js"></script><script src="louis.js"></script><script src="app.js"></script></body></html>

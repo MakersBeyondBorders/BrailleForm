@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrailleForm · Workshop trial record</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:52rem;padding:1.3rem;background:#f2f6f5;color:#122e3e;font:1.08rem/1.45 system-ui,sans-serif}h1{font-size:1.85rem;margin:.4em 0}small,legend{color:#005e54;font-weight:bold}
+fieldset{min-width:0;padding:1rem;background:white;border:1px solid #94a9ac;margin:1.1rem 0;border-radius:12px}
+legend{padding:0 .4rem}label{display:block;font-weight:550;margin:.4rem 0}input,select,button,textarea{color:inherit;background:white;font:inherit;border:1px solid #627782;padding:.55rem;border-radius:6px;max-width:100%}
+input,select,textarea{display:block;width:100%;margin:.2rem 0}button{font-weight:bold;cursor:pointer;margin:.3rem 0}button:first-child{color:white;background:#005e54}
+:focus-visible{outline:3px solid #b04d00;outline-offset:3px}.pair{display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+@media print{body{font:10pt sans-serif;background:white;padding:0}h1{font-size:16pt}fieldset{margin:6pt 0;break-inside:avoid;padding:5pt}input,select,textarea{padding:2pt;border:1px solid #888;border-radius:0}button,output,.screen{display:none}textarea{height:42pt}.pair{grid-template-columns:1fr 1fr}}
+</style>
+<main><small>BRAILLEFORM &nbsp; / &nbsp; 2.0.0-rc.2</small><h1>Workshop trial record</h1>
+<p>Use one record per sample or task. Record only agreed observations. Use anonymous codes and leave untested fields blank.</p>
+<p class="screen">This page keeps no saved history. Download each record before closing or reloading. Keep files private.</p>
+<form autocomplete="off">
+<fieldset><legend>01 &nbsp; Session</legend><div class="pair">
+<label>Anonymous trial code<input name="trial" required maxlength="60"></label>
+<label>Test<select name="test"><option>Physical measurements</option><option>Transcription review</option><option>Reader trial</option><option>Browser and assistive technology</option></select></label>
+<label>Sample or task ID<input name="sample" required></label><label>Date<input type="date" name="date"></label></div>
+<label>Printer, build position and settings, or device, browser and assistive technology<input name="setup"></label></fieldset>
+<fieldset><legend>02 &nbsp; Measurements in millimeters</legend>
+<div class="pair" id="measure"></div>
+<label>Method, uncertainty and observed defects<input name="method"></label></fieldset>
+<fieldset><legend>03 &nbsp; Observations</legend>
+<label>Reading or task result before prompting<textarea name="reading"></textarea></label>
+<label>Help requested, tactile feedback or transcription differences<textarea name="feedback"></textarea></label>
+<div class="pair"><label>Elapsed seconds<input name="seconds" type="number" min="0" step="any"></label><label>Disposition<select name="disposition"><option>Pending review</option><option>Repeat trial</option><option>Needs revision</option><option>Stop and investigate</option><option>Accepted for this task</option></select></label></div>
+<label>Change to test next<input name="next"></label>
+</fieldset>
+<div><button>Download JSON record</button> <button type="button" id="paper">Print worksheet</button></div>
+<output role="status"></output></form></main>
+<script>
+const q=s=>document.querySelector(s)
+for(const [name,label] of Object.entries({width:'Width',height:'Height',stock:'Base thickness',rise:'Dot rise',diameter:'Dot diameter',pitch:'Within-cell pitch',cell:'Cell spacing',row:'Line spacing'})){
+ const l=document.createElement('label'),el=document.createElement('input')
+ l.textContent=label;Object.assign(el,{type:'number',name,min:'0',step:'any'});l.append(el);q('#measure').append(l)
+}
+q('#paper').onclick=()=>window.print()
+q('form').onsubmit=e=>{
+ e.preventDefault()
+ const record={version:'2.0.0-rc.2',units:'mm',...Object.fromEntries(new FormData(e.target))}
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}))
+ link.download='BrailleForm-trial-'+Date.now()+'.json';link.click()
+ q('output').textContent='Download requested. Verify the saved file before closing.'
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+</script></html>
